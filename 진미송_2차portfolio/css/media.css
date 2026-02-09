@@ -1,0 +1,182 @@
+/* --- Media Queries --- */
+
+/* 1. PC (1920px 이하) - 기본 컨테이너 유지 */
+@media (max-width: 1920px) {
+    .container { max-width: 1200px; }
+}
+
+/* 2. Tablet (1024px 이하) - 카드 크기 최적화 */
+@media (max-width: 1024px) {
+    .nav-menu { gap: 30px; }
+    .ad-card { width: 31%; height: 400px; }
+    .front p { font-size: 24px; }
+    .notice-box { padding: 40px; }
+}
+
+/* 3. Mobile Entry (768px 이하) - 햄버거 메뉴 활성화 */
+@media (max-width: 768px) {
+    .ham { display: block; z-index: 1100; }
+    
+    .nav-menu {
+        display: none; /* 기본 숨김 */
+        flex-direction: column;
+        position: fixed;
+        top: 80px; left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98);
+        padding: 0;
+        gap: 0;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .nav-menu.active { display: flex; height: auto; }
+    .nav-menu li { width: 100%; border-bottom: 1px solid #eee; }
+    .nav-menu a { padding: 20px; text-align: center; }
+    .sub-menu { display: none !important; }
+
+   /* 컨테이너 좌우 여백 확보 */
+    .cont4 .container {
+        padding: 0 30px !important; /* 480px보다는 조금 더 넉넉하게 30px */
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    /* 공지사항 래퍼(부모) 설정 */
+    .notice-wrap {
+        display: flex;
+        flex-direction: column; /* 세로 배치 */
+        gap: 40px;
+        width: 100%;
+    }
+
+    /* 공지사항 박스 */
+    .notice-box {
+        width: 100% !important;
+        padding: 40px 30px !important; /* 내부에 여유를 줌 */
+        margin: 0 auto !important;
+        box-sizing: border-box;
+        border-radius: 20px;
+    }
+
+    /* 리스트 폰트 크기 및 간격 미세 조정 */
+    .notice-list li a {
+        padding: 20px 10px !important;
+    }
+    
+    .notice-list li a span:not(.cat):not(.date) {
+        font-size: 20px !important; /* 768px에서는 480px보다 조금 더 크게 */
+    }
+    
+    .quick-menu {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2열 */
+        gap: 10px;
+    }
+    .menu-item { height: 80px; font-size: 18px; border-radius: 15px; }
+
+}
+
+/* 4. Smart Phone (480px 이하) - 요청하신 핵심 레이아웃 */
+@media (max-width: 480px) {
+    .container { padding: 0 15px; }
+
+    /* [Cont1] 슬라이더 이미지 2장씩 (Swiper와 연동) */
+    .promo-item img { height: 180px; }
+
+    /* [Cont2] 한 줄에 카드 1개씩 총 3줄 */
+    .cont2 .row { flex-direction: column !important; align-items: center; }
+    .ad-card { 
+        width: 100% !important; 
+        max-width: 340px; 
+        height: 380px; 
+        margin-bottom: 20px; 
+        flex: none; 
+    }
+    /* [Cont3] 리스트 구조 */
+    .slider-row {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 15px !important;
+        transform: none !important;
+        padding: 20px 0 !important;
+    }
+
+    .robot-img {
+        display: flex !important;
+        flex-direction: row !important;
+        width: 100% !important;
+        height: 140px !important; /* 2줄 배열을 위해 높이 충분히 확보 */
+        background: #fff !important;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    /* 이미지 영역 (40%) */
+    .robot-img img {
+        width: 40% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    /* 텍스트 박스 (50%) - 세로 정렬로 변경 */
+    .cont3 .slider-row .robot-img 
+    .robot-info-box {
+        display: flex !important;
+        flex-direction: column !important; /* 위아래 2줄 배열 핵심 */
+        justify-content: center !important; /* 세로 중앙 정렬 */
+        align-items: flex-start !important; /* 왼쪽 정렬 */
+        width: 60% !important;
+        padding: 0 20px !important;
+        background: transparent !important;
+        
+        /* 기존에 오른쪽 끝으로 보냈던 설정들 초기화 */
+        position: static !important; 
+        text-align: left !important;
+    }
+    /* 한글 제목 */
+    .robot-info-box h4 {
+        display: block !important;
+        font-size: 15px !important;
+        font-weight: 800 !important;
+        color: #222 !important;
+        margin: 0 0 6px 0 !important; /* 아래 영어와의 간격 */
+        line-height: 1.3;
+        white-space: normal;
+        word-break: keep-all;
+    }
+
+    /* 영어를 한글 아래 한 줄로 정돈 */
+    .robot-info-box span, 
+    .robot-info-box p, 
+    .robot-info-box em {
+        display: block !important;
+        position: static !important; /* 오른쪽 고정 해제 */
+        font-size: 10px !important;
+        color: #888 !important; /* 영어를 약간 흐리게 해서 대비 */
+        font-weight: 500 !important;
+        margin: 0 !important;
+        line-height: 1.2;
+        letter-spacing: 0;
+    }
+
+  /* 불필요한 장식 요소 숨김 */
+    .robot-label { display: none !important; }
+
+    /* [Cont4] 공지사항 1줄 / 퀵메뉴 2개씩 2줄 */
+    .notice-box { padding: 25px 15px; }
+    .notice-box h3 { font-size: 24px; margin-bottom: 20px; }
+    .notice-list li a span:not(.cat):not(.date) { font-size: 17px !important; }
+    
+    .quick-menu {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2열 */
+        gap: 10px;
+    }
+    .menu-item { height: 80px; font-size: 18px; border-radius: 15px; }
+
+    /* [Cont5] 한 줄에 한 카드씩 총 3줄 */
+    .type-wrap { flex-direction: column !important; gap: 20px; }
+    .robot-type { width: 100% !important; flex: none; padding-bottom: 30px; }
+    .type-img { width: 150px; height: 150px; margin: 20px auto; }
+}
